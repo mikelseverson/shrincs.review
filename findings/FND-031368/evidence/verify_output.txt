@@ -1,0 +1,16 @@
+=== 1. Exact Stateful vs. Stateless Signature Sizes Across Family B ===
+  SHRINCS-B  : max_stateful_sigs=142, q=1 sig= 324 B, max_sf sig=2564 B, stateless sig=2568 B (jump from q=1: 7.93x, +2244 B)
+  SHRINCS-B32: max_stateful_sigs=211, q=1 sig= 324 B, max_sf sig=3668 B, stateless sig=3680 B (jump from q=1: 11.36x, +3356 B)
+  SHRINCS-L  : max_stateful_sigs=190, q=1 sig=1092 B, max_sf sig=4100 B, stateless sig=4104 B (jump from q=1: 3.76x, +3012 B)
+
+=== 2. SHRINCS-B32 ('preferable for Ligthing', 4-params.tex L6) Leaf Exhaustion ===
+  SHRINCS-B32 (211 leaves): at 2 state-update sigs/payment -> exhausts entire stateful tree in 105 payments
+  SHRINCS-B32 (211 leaves): at 4 state-update sigs/payment -> exhausts entire stateful tree in 52 payments
+  SHRINCS-B32 (211 leaves): at 6 state-update sigs/payment -> exhausts entire stateful tree in 35 payments
+
+=== 3. Non-Idempotent Retry Burn & Pre-Signed / Backup Witness Fee-Rate Collapse ===
+  SHRINCS-B  : q=1 tx= 930 WU ( 233 vB) -> stateless backup/fallback tx=3174 WU ( 794 vB, 3.41x vB); budgeted @ 2.00 sat/vB (466 sat) -> 0.59 sat/vB; budgeted @ 1.50 sat/vB (350 sat) -> 0.44 sat/vB
+  SHRINCS-B32: q=1 tx= 930 WU ( 233 vB) -> stateless backup/fallback tx=4286 WU (1072 vB, 4.60x vB); budgeted @ 2.00 sat/vB (466 sat) -> 0.43 sat/vB; budgeted @ 1.50 sat/vB (350 sat) -> 0.33 sat/vB
+  SHRINCS-L  : q=1 tx=1698 WU ( 425 vB) -> stateless backup/fallback tx=4710 WU (1178 vB, 2.77x vB); budgeted @ 2.00 sat/vB (850 sat) -> 0.72 sat/vB; budgeted @ 1.50 sat/vB (638 sat) -> 0.54 sat/vB
+
+ALL CHECKS PASSED
